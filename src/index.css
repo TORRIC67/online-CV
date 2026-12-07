@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Offset for sticky navbar when jumping to anchors */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.25);
+    color: inherit;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/60 dark:border-white/10;
+  }
+
+  .section-kicker {
+    @apply font-mono text-sm tracking-widest uppercase text-brand-accent;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-brand-accent px-6 py-3 text-sm font-semibold text-slate-950
+    shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-brand-bg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-6 py-3 text-sm font-semibold
+    text-slate-800 dark:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:text-brand-accent dark:hover:border-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-brand-surface/70 shadow-sm transition-all duration-300;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-md bg-sky-50 dark:bg-sky-400/10 px-2.5 py-1 font-mono text-[11px] font-medium text-sky-700 dark:text-sky-300 ring-1 ring-inset ring-sky-200/70 dark:ring-sky-400/20;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-accent to-brand-accent2 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  }
+
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
