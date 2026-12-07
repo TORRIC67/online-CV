@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Code2, Database, Wrench } from 'lucide-react';
 import { skills, experience } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 const categoryMeta = {
   backend: {
@@ -55,18 +56,16 @@ function SkillBar({ name, level, note, barClass, delay = 0 }) {
 }
 
 export default function Skills() {
+  const { t } = useLanguage();
   return (
-    <section id="skills" className="py-24 sm:py-28 bg-slate-50 dark:bg-brand-bg">
+    <section id="skills" className="py-24 sm:py-28 bg-brand-bgLight dark:bg-brand-bg">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="section-kicker">Expertise</p>
+          <p className="section-kicker">{t.skills.kicker}</p>
           <h2 className="section-title mt-3">
-            Experience & <span className="text-gradient">tech stack</span>
+            {t.skills.titleA}<span className="text-gradient">{t.skills.titleB}</span>
           </h2>
-          <p className="section-subtitle">
-            A practical, end-to-end skill set — from Java and FastAPI backends to responsive React
-            interfaces, backed by solid tooling and engineering habits.
-          </p>
+          <p className="section-subtitle">{t.skills.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-5">
@@ -76,7 +75,7 @@ export default function Skills() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-accent/10 text-brand-accent ring-1 ring-brand-accent/20">
                 <Briefcase size={18} />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Experience</h3>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">{t.skills.experience}</h3>
             </div>
 
             <div className="relative space-y-8 border-l border-slate-200 dark:border-white/10 pl-6 ml-2">
@@ -118,12 +117,9 @@ export default function Skills() {
 
             {/* Quick summary card */}
             <div className="mt-8 rounded-2xl border border-brand-accent/20 bg-gradient-to-br from-brand-accent/10 to-brand-accent2/10 p-5">
-              <p className="font-mono text-xs uppercase tracking-widest text-brand-accent">Core focus</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-brand-accent">{t.skills.coreFocus}</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                I specialize in building <span className="font-semibold text-slate-900 dark:text-white">Java</span> and{' '}
-                <span className="font-semibold text-slate-900 dark:text-white">Python (FastAPI)</span> backends paired with{' '}
-                <span className="font-semibold text-slate-900 dark:text-white">React</span> frontends — delivering fast,
-                reliable, and user-friendly products.
+                {t.skills.coreFocusText}
               </p>
             </div>
           </div>

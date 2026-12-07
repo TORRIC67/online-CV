@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, MapPin, X, ZoomIn, Award } from 'lucide-react';
 import { events } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 function EventLightbox({ event, onClose }) {
   useEffect(() => {
@@ -33,7 +34,7 @@ function EventLightbox({ event, onClose }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.25 }}
-        className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-white dark:bg-[#0F172A] shadow-2xl max-h-[90vh] flex flex-col"
+        className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-brand-surfaceLight dark:bg-[#0F172A] shadow-2xl max-h-[90vh] flex flex-col"
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 px-5 py-4">
           <div className="min-w-0">
@@ -88,20 +89,18 @@ function EventLightbox({ event, onClose }) {
 }
 
 export default function Events() {
+  const { t } = useLanguage();
   const [activeEvent, setActiveEvent] = useState(null);
 
   return (
-    <section id="events" className="py-24 sm:py-28 bg-slate-50 dark:bg-brand-bg">
+    <section id="events" className="py-24 sm:py-28 bg-brand-bgLight dark:bg-brand-bg">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="section-kicker">Community & growth</p>
+          <p className="section-kicker">{t.events.kicker}</p>
           <h2 className="section-title mt-3">
-            Major events & <span className="text-gradient">badges</span>
+            {t.events.titleA}<span className="text-gradient">{t.events.titleB}</span>
           </h2>
-          <p className="section-subtitle">
-            I actively learn in public — attending conferences, workshops, and hackathons to stay
-            sharp and connected with the tech community.
-          </p>
+          <p className="section-subtitle">{t.events.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -143,7 +142,7 @@ export default function Events() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 dark:bg-slate-900/80 text-slate-700 dark:text-white opacity-0 group-hover:opacity-100 transition-all duration-300 shadow">
+                <div className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-surfaceLight/95 dark:bg-slate-900/80 text-slate-700 dark:text-white opacity-0 group-hover:opacity-100 transition-all duration-300 shadow">
                   <ZoomIn size={14} />
                 </div>
               </button>

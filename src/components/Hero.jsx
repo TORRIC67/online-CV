@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, Github, Linkedin, Mail, MapPin, Sparkles, Instagram } from 'lucide-react';
 import { profile } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 const stackPills = [
   'Java',
@@ -28,6 +29,7 @@ const item = {
 };
 
 export default function Hero() {
+  const { t } = useLanguage();
   const handleScroll = (href) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -36,7 +38,7 @@ export default function Hero() {
   return (
     <section
       id="about"
-      className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-brand-bg pt-28 sm:pt-32"
+      className="relative min-h-screen overflow-hidden bg-brand-bgLight dark:bg-brand-bg pt-28 sm:pt-32"
     >
       {/* Background decorations */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-70 dark:opacity-100" />
@@ -51,19 +53,19 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
-            {profile.availability}
+            {t.hero.available}
           </motion.div>
 
           <motion.p variants={item} className="mt-6 font-mono text-sm sm:text-base text-brand-accent">
-            Hi, I&apos;m {profile.name} —
+            {t.hero.greeting} {profile.name} —
           </motion.p>
 
           <motion.h1
             variants={item}
             className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
           >
-            Full-Stack Engineer
-            <span className="block text-gradient">building ideas into reality.</span>
+            {t.hero.titleLine1}
+            <span className="block text-gradient">{t.hero.titleLine2}</span>
           </motion.h1>
 
           <motion.p variants={item} className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
@@ -79,13 +81,13 @@ export default function Hero() {
           <motion.div variants={item} className="mt-8">
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               <Sparkles size={14} className="text-brand-accent" />
-              Core stack
+              {t.hero.coreStack}
             </p>
             <div className="flex flex-wrap gap-2">
               {stackPills.map((tech) => (
                 <span
                   key={tech}
-                  className="group inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3.5 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent/60 hover:text-brand-accent hover:shadow-glow cursor-default"
+                  className="group inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 bg-brand-surfaceLight/90 dark:bg-white/5 px-3.5 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent/60 hover:text-brand-accent hover:shadow-glow cursor-default"
                 >
                   <span className="mr-1.5 text-brand-accent2 opacity-70 group-hover:opacity-100">#</span>
                   {tech}
@@ -100,14 +102,14 @@ export default function Hero() {
               onClick={() => handleScroll('#projects')}
               className="btn-primary"
             >
-              View Projects
+              {t.hero.viewProjects}
               <ArrowRight size={16} />
             </button>
             <button
               onClick={() => handleScroll('#contact')}
               className="btn-secondary"
             >
-              Contact Me
+              {t.hero.contactMe}
             </button>
             <div className="ml-2 flex items-center gap-2">
               <a
@@ -129,6 +131,15 @@ export default function Hero() {
                 <Linkedin size={20} />
               </a>
               <a
+                href={profile.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-all hover:-translate-y-0.5 hover:border-brand-accent hover:text-brand-accent"
+                aria-label="Instagram"
+              >
+                <Instagram size={20} />
+              </a>
+              <a
                 href={`mailto:${profile.email}`}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-all hover:-translate-y-0.5 hover:border-brand-accent hover:text-brand-accent"
                 aria-label="Email"
@@ -147,7 +158,7 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-xl lg:max-w-none"
         >
           <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-brand-accent/20 to-brand-accent2/20 blur-2xl" />
-          <div className="relative rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/80 shadow-2xl backdrop-blur">
+          <div className="relative rounded-2xl border border-slate-200 dark:border-white/10 bg-brand-surfaceLight/95 dark:bg-slate-900/80 shadow-2xl backdrop-blur">
             {/* Window chrome */}
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 px-4 py-3">
               <div className="flex items-center gap-2">
@@ -216,7 +227,7 @@ export default function Hero() {
             {profile.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur px-4 py-3 text-center"
+                className="rounded-xl border border-slate-200 dark:border-white/10 bg-brand-surfaceLight/90 dark:bg-white/5 backdrop-blur px-4 py-3 text-center"
               >
                 <p className="text-2xl font-extrabold text-slate-900 dark:text-white">{stat.value}</p>
                 <p className="mt-1 text-[11px] leading-tight text-slate-500 dark:text-slate-400">{stat.label}</p>
@@ -232,7 +243,7 @@ export default function Hero() {
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:inline-flex flex-col items-center gap-2 text-slate-400 hover:text-brand-accent transition-colors"
         aria-label="Scroll to projects"
       >
-        <span className="text-xs font-mono tracking-widest">SCROLL</span>
+        <span className="text-xs font-mono tracking-widest">{t.hero.scroll}</span>
         <ChevronDown size={18} className="animate-bounce" />
       </button>
     </section>

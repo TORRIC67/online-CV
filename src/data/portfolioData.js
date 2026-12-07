@@ -7,19 +7,20 @@
  */
 
 export const profile = {
-  name: 'Alex Morgan',
-  firstName: 'Alex',
+  name: 'Salvatory Japhet',
+  firstName: 'Salvatory',
   role: 'Full-Stack Software Engineer',
   headline: 'Building robust backends & elegant frontends.',
   valueProposition:
     'I design and ship production-ready applications end-to-end — from high-performance Java and FastAPI services to polished, accessible React interfaces that users love.',
-  location: 'Open to remote & hybrid opportunities',
-  email: 'alex.morgan.dev@example.com',
-  github: 'https://github.com/alexmorgan-dev',
-  linkedin: 'https://www.linkedin.com/in/alexmorgan-dev',
+  location: 'Tanzania',
+  email: 'salvatory.japhet@example.com', // TODO: replace with your real email
+  github: 'https://github.com/salvatoryjaphet', // TODO: confirm
+  linkedin: 'https://www.linkedin.com/in/salvatoryjaphet',
+  instagram: 'https://www.instagram.com/salvatory_japhet',
   // Place your PDF in /public/cv.pdf or update this path/URL
   cvUrl: '/cv.pdf',
-  availability: 'Available for new projects',
+  availability: 'Available for new opportunities',
   stats: [
     { label: 'Years of experience', value: '4+' },
     { label: 'Projects shipped', value: '20+' },
@@ -259,6 +260,15 @@ export const certificates = [
 ];
 
 export const experience = [
+  {
+    id: 'exp-tosh',
+    role: 'Marketing & Sales Officer',
+    company: 'Tosh Security',
+    period: '2026 — Present',
+    description:
+      'Drive market outreach and sales initiatives, engage clients, and support business growth while applying strong communication and technology skills in a professional security services environment.',
+    highlights: ['Client engagement', 'Sales & marketing', 'Business growth'],
+  },
   {
     id: 'exp-1',
     role: 'Full-Stack Software Engineer',

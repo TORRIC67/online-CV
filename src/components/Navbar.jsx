@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X, Languages } from 'lucide-react';
 import { profile } from '../data/portfolioData';
-
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Events', href: '#events' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({ theme, toggleTheme }) {
+  const { lang, toggleLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navLinks = [
+    { label: t.nav.about, href: '#about' },
+    { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.events, href: '#events' },
+    { label: t.nav.certificates, href: '#certificates' },
+    { label: t.nav.skills, href: '#skills' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -91,6 +93,17 @@ export default function Navbar({ theme, toggleTheme }) {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={toggleLang}
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/10 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-brand-accent hover:text-brand-accent transition-colors"
+              aria-label={lang === 'en' ? 'Switch to Swahili' : 'Badili kwenda Kiingereza'}
+              title={lang === 'en' ? 'Kiswahili' : 'English'}
+            >
+              <Languages size={16} />
+              <span>{lang === 'en' ? 'SW' : 'EN'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={toggleTheme}
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-brand-accent hover:text-brand-accent transition-colors"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -105,7 +118,7 @@ export default function Navbar({ theme, toggleTheme }) {
               className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-brand-accent px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-glow transition-all hover:-translate-y-0.5 hover:bg-sky-300"
             >
               <Download size={16} />
-              <span>Download CV</span>
+              <span>{t.nav.downloadCv}</span>
             </a>
 
             <button
@@ -152,7 +165,7 @@ export default function Navbar({ theme, toggleTheme }) {
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-accent px-4 py-2.5 text-sm font-semibold text-slate-950"
                 >
                   <Download size={16} />
-                  Download PDF CV
+                  {t.nav.downloadCvFull}
                 </a>
               </div>
             </motion.div>

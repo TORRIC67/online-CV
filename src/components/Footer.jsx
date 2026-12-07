@@ -1,20 +1,21 @@
-import { ArrowUp, Github, Linkedin, Mail, Heart } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Heart, Instagram } from 'lucide-react';
 import { profile } from '../data/portfolioData';
-
-const quickLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Events', href: '#events' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const quickLinks = [
+    { label: t.nav.about, href: '#about' },
+    { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.events, href: '#events' },
+    { label: t.nav.certificates, href: '#certificates' },
+    { label: t.nav.skills, href: '#skills' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
 
   return (
-    <footer className="border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0A1020]">
+    <footer className="border-t border-slate-200 dark:border-white/10 bg-brand-bgLight dark:bg-[#0A1020]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
@@ -52,6 +53,15 @@ export default function Footer() {
                 <Linkedin size={18} />
               </a>
               <a
+                href={profile.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-brand-accent hover:text-brand-accent transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={18} />
+              </a>
+              <a
                 href={`mailto:${profile.email}`}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-brand-accent hover:text-brand-accent transition-colors"
                 aria-label="Email"
@@ -64,7 +74,7 @@ export default function Footer() {
           {/* Quick links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
-              Navigation
+              {t.footer.navigation}
             </h3>
             <ul className="mt-4 space-y-2">
               {quickLinks.map((link) => (
@@ -83,7 +93,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
-              Contact
+              {t.footer.contact}
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
               <li>
@@ -107,14 +117,14 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 dark:border-white/10 pt-6">
           <p className="text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
-            © {new Date().getFullYear()} {profile.name}. Built with <span className="inline-block align-middle text-rose-500"><Heart size={14} className="inline" /></span> using React & Tailwind.
+            © {new Date().getFullYear()} {profile.name}. {t.footer.builtWith} <span className="inline-block align-middle text-rose-500"><Heart size={14} className="inline" /></span> {t.footer.using}
           </p>
           <button
             onClick={scrollToTop}
             className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-white/10 px-3 py-2 text-sm text-slate-600 dark:text-slate-300 hover:border-brand-accent hover:text-brand-accent transition-colors"
-            aria-label="Back to top"
+            aria-label={t.footer.backToTop}
           >
-            Back to top
+            {t.footer.backToTop}
             <ArrowUp size={15} />
           </button>
         </div>

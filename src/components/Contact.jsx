@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Send, Loader2, CheckCircle2, AlertCircle, Instagram } from 'lucide-react';
 import { profile } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 function encode(data) {
   return Object.keys(data)
@@ -10,6 +11,7 @@ function encode(data) {
 }
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState({ state: 'idle', message: '' }); // idle | submitting | success | error
 
@@ -27,28 +29,25 @@ export default function Contact() {
         body: encode({ 'form-name': 'contact', ...form }),
       });
       if (!res.ok) throw new Error('Network response was not ok');
-      setStatus({ state: 'success', message: "Thanks! Your message has been sent. I'll get back to you soon." });
+      setStatus({ state: 'success', message: t.contact.success });
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       setStatus({
         state: 'error',
-        message: 'Something went wrong. Please try again, or email me directly.',
+        message: t.contact.error,
       });
     }
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-28 bg-white dark:bg-[#0B1222]">
+    <section id="contact" className="py-24 sm:py-28 bg-brand-bgLight dark:bg-[#0B1222]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="section-kicker">Get in touch</p>
+          <p className="section-kicker">{t.contact.kicker}</p>
           <h2 className="section-title mt-3">
-            Let&apos;s build something <span className="text-gradient">great together</span>
+            {t.contact.titleA}<span className="text-gradient">{t.contact.titleB}</span>
           </h2>
-          <p className="section-subtitle">
-            Have a project, role, or collaboration in mind? Drop a message — I&apos;m always open to
-            discussing new opportunities.
-          </p>
+          <p className="section-subtitle">{t.contact.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-5">
@@ -61,9 +60,9 @@ export default function Contact() {
             className="lg:col-span-2 space-y-6"
           >
             <div className="card p-6">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Contact details</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{t.contact.details}</h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Reach out directly or use the form. I typically respond within 24–48 hours.
+                {t.contact.detailsSub}
               </p>
 
               <div className="mt-6 space-y-4">
@@ -75,7 +74,7 @@ export default function Contact() {
                     <Mail size={18} />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">{t.contact.email}</p>
                     <p className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-brand-accent transition-colors">
                       {profile.email}
                     </p>
@@ -87,7 +86,7 @@ export default function Contact() {
                     <MapPin size={18} />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">{t.contact.location}</p>
                     <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{profile.location}</p>
                   </div>
                 </div>
@@ -95,7 +94,7 @@ export default function Contact() {
 
               <div className="mt-8 border-t border-slate-200 dark:border-white/10 pt-6">
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-                  Find me online
+                  {t.contact.findMe}
                 </p>
                 <div className="flex items-center gap-3">
                   <a
@@ -115,6 +114,15 @@ export default function Contact() {
                     aria-label="LinkedIn"
                   >
                     <Linkedin size={20} />
+                  </a>
+                  <a
+                    href={profile.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-brand-accent hover:text-brand-accent hover:-translate-y-0.5 transition-all"
+                    aria-label="Instagram"
+                  >
+                    <Instagram size={20} />
                   </a>
                   <a
                     href={`mailto:${profile.email}`}
@@ -174,7 +182,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={onChange}
                     placeholder="Your name"
-                    className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
+                    className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-brand-surfaceLight dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                   />
                 </div>
                 <div>
@@ -189,7 +197,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={onChange}
                     placeholder="you@example.com"
-                    className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
+                    className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-brand-surfaceLight dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                   />
                 </div>
               </div>
@@ -206,7 +214,7 @@ export default function Contact() {
                   value={form.subject}
                   onChange={onChange}
                   placeholder="Project inquiry / Role opportunity"
-                  className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
+                  className="mt-2 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-brand-surfaceLight dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
@@ -222,7 +230,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={onChange}
                   placeholder="Tell me about your project or opportunity..."
-                  className="mt-2 w-full resize-y rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
+                  className="mt-2 w-full resize-y rounded-lg border border-slate-300 dark:border-white/10 bg-brand-surfaceLight dark:bg-white/5 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
@@ -242,7 +250,7 @@ export default function Contact() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Powered by Netlify Forms. No backend required.
+                  {t.contact.powered}
                 </p>
                 <button
                   type="submit"
@@ -252,12 +260,12 @@ export default function Contact() {
                   {status.state === 'submitting' ? (
                     <>
                       <Loader2 size={16} className="animate-spin" />
-                      Sending...
+                      {t.contact.sending}
                     </>
                   ) : (
                     <>
                       <Send size={16} />
-                      Send Message
+                      {t.contact.send}
                     </>
                   )}
                 </button>

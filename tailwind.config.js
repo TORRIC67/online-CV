@@ -7,17 +7,17 @@ export default {
       colors: {
         brand: {
           bg: '#0F172A',
-          bgLight: '#F8FAFC',
+          bgLight: '#F5F6F7',      // soft off-white (not bright)
           surface: '#111C33',
-          surfaceLight: '#FFFFFF',
+          surfaceLight: '#FAFAFA', // soft card surface
           text: '#F8FAFC',
-          textDark: '#0F172A',
+          textDark: '#1F2937',
           muted: '#94A3B8',
-          mutedDark: '#475569',
+          mutedDark: '#5B6472',
           accent: '#38BDF8',
           accent2: '#10B981',
           border: '#1E2D45',
-          borderLight: '#E2E8F0',
+          borderLight: '#E6E7E9',
         },
       },
       fontFamily: {

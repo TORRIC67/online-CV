@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Github, Play } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
+import { useLanguage } from '../context/LanguageContext';
 
 const filters = ['All', 'Java', 'Python/FastAPI', 'React', 'PHP'];
 
 export default function Projects() {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -16,18 +18,15 @@ export default function Projects() {
   }, [activeFilter]);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-28 bg-white dark:bg-[#0B1222]">
+    <section id="projects" className="relative py-24 sm:py-28 bg-brand-bgLight dark:bg-[#0B1222]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="section-kicker">Featured work</p>
+          <p className="section-kicker">{t.projects.kicker}</p>
           <h2 className="section-title mt-3">
-            Projects that ship <span className="text-gradient">real value</span>
+            {t.projects.titleA}<span className="text-gradient">{t.projects.titleB}</span>
           </h2>
-          <p className="section-subtitle">
-            A selection of full-stack builds spanning Java APIs, Python/FastAPI services, and
-            React frontends. Filter by stack and open any project for details and demos.
-          </p>
+          <p className="section-subtitle">{t.projects.subtitle}</p>
         </div>
 
         {/* Filters */}
@@ -90,7 +89,7 @@ export default function Projects() {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <span className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 px-4 py-2 text-sm font-semibold text-slate-900 dark:text-white shadow-lg">
                       <Play size={16} className="text-brand-accent" />
-                      View details
+                      {t.projects.viewDetails}
                     </span>
                   </div>
                   <div className="absolute top-4 left-4 flex items-center gap-2">
@@ -99,7 +98,7 @@ export default function Projects() {
                     </span>
                     {project.featured && (
                       <span className="rounded-full bg-emerald-500/90 px-3 py-1 text-[11px] font-semibold text-white">
-                        Featured
+                        {t.projects.featured}
                       </span>
                     )}
                   </div>
@@ -132,7 +131,7 @@ export default function Projects() {
                       onClick={() => setSelectedProject(project)}
                       className="text-sm font-semibold text-brand-accent hover:text-sky-400 transition-colors"
                     >
-                      View case study →
+                      {t.projects.viewCaseStudy}
                     </button>
                     <div className="flex items-center gap-2">
                       {project.githubUrl && (

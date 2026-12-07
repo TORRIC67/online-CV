@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Award, BadgeCheck, Calendar, ExternalLink, X, ZoomIn } from 'lucide-react';
 import { certificates } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 function CertificateModal({ cert, onClose }) {
   useEffect(() => {
@@ -33,7 +34,7 @@ function CertificateModal({ cert, onClose }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.25 }}
-        className="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0F172A] shadow-2xl"
+        className="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-brand-surfaceLight dark:bg-[#0F172A] shadow-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-white/10 px-5 sm:px-6 py-4">
           <div>
@@ -65,7 +66,7 @@ function CertificateModal({ cert, onClose }) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
               <BadgeCheck size={16} className="text-brand-accent2" />
-              <span>Credential available for verification</span>
+              <span>{t.certificates.credentialNote}</span>
             </div>
             {cert.credentialUrl && (
               <a
@@ -75,7 +76,7 @@ function CertificateModal({ cert, onClose }) {
                 className="btn-primary"
               >
                 <ExternalLink size={16} />
-                Verify Credential
+                {t.certificates.verify}
               </a>
             )}
           </div>
@@ -86,20 +87,18 @@ function CertificateModal({ cert, onClose }) {
 }
 
 export default function Certificates() {
+  const { t } = useLanguage();
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section id="certificates" className="py-24 sm:py-28 bg-white dark:bg-[#0B1222]">
+    <section id="certificates" className="py-24 sm:py-28 bg-brand-bgLight dark:bg-[#0B1222]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="section-kicker">Continuous learning</p>
+          <p className="section-kicker">{t.certificates.kicker}</p>
           <h2 className="section-title mt-3">
-            Verified <span className="text-gradient">certifications</span>
+            {t.certificates.titleA}<span className="text-gradient">{t.certificates.titleB}</span>
           </h2>
-          <p className="section-subtitle">
-            Courses and specializations that strengthen my engineering foundation — from Java and
-            Python to modern React development.
-          </p>
+          <p className="section-subtitle">{t.certificates.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,11 +126,11 @@ export default function Certificates() {
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/90 px-4 py-2 text-sm font-semibold text-slate-900 dark:text-white shadow-lg">
                     <ZoomIn size={16} className="text-brand-accent" />
-                    View Certificate
+                    {t.certificates.view}
                   </span>
                 </div>
                 <div className="absolute top-4 left-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-slate-900/80 px-3 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 backdrop-blur">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-surfaceLight/95 dark:bg-slate-900/80 px-3 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 backdrop-blur">
                     <Award size={12} className="text-brand-accent" />
                     {cert.issuer.split('(')[0].trim()}
                   </span>
@@ -170,7 +169,7 @@ export default function Certificates() {
                   className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-brand-accent hover:text-brand-accent transition-colors"
                 >
                   <ZoomIn size={15} />
-                  View Certificate
+                  {t.certificates.view}
                 </button>
               </div>
             </motion.article>

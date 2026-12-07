@@ -24,7 +24,7 @@
 
 @layer components {
   .glass {
-    @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/60 dark:border-white/10;
+    @apply bg-brand-surfaceLight/90 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/60 dark:border-white/10;
   }
 
   .section-kicker {
@@ -50,7 +50,7 @@
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-brand-surface/70 shadow-sm transition-all duration-300;
+    @apply rounded-2xl border border-slate-200 dark:border-white/10 bg-brand-surfaceLight dark:bg-brand-surface/70 shadow-sm transition-all duration-300;
   }
 
   .tag {
